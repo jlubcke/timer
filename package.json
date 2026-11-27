@@ -1,0 +1,12 @@
+{
+  "name": "practice-timer",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "build": "elm make src/Main.elm --optimize --output=public/elm.js",
+    "dev": "elm make src/Main.elm --output=public/elm.js && python3 -m http.server 8000 --bind 127.0.0.1 -d public"
+  },
+  "devDependencies": {
+    "elm": "0.19.1-6"
+  }
+}
