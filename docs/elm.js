@@ -784,11 +784,11 @@ function _Debug_crash_UNUSED(identifier, fact1, fact2, fact3, fact4)
 
 function _Debug_regionToString(region)
 {
-	if (region.m.N === region.ag.N)
+	if (region.m.O === region.ag.O)
 	{
-		return 'on line ' + region.m.N;
+		return 'on line ' + region.m.O;
 	}
-	return 'on lines ' + region.m.N + ' through ' + region.ag.N;
+	return 'on lines ' + region.m.O + ' through ' + region.ag.O;
 }
 
 
@@ -2727,7 +2727,7 @@ var _VirtualDom_mapEventTuple = F2(function(func, tuple)
 var _VirtualDom_mapEventRecord = F2(function(func, record)
 {
 	return {
-		t: func(record.t),
+		u: func(record.u),
 		ac: record.ac,
 		aa: record.aa
 	}
@@ -2997,7 +2997,7 @@ function _VirtualDom_makeCallback(eventNode, initialHandler)
 		// 3 = Custom
 
 		var value = result.a;
-		var message = !tag ? value : tag < 3 ? value.a : value.t;
+		var message = !tag ? value : tag < 3 ? value.a : value.u;
 		var stopPropagation = tag == 1 ? value.b : tag == 3 && value.ac;
 		var currentEventNode = (
 			stopPropagation && event.stopPropagation(),
@@ -4381,6 +4381,43 @@ function _Browser_load(url)
 
 
 
+var _Bitwise_and = F2(function(a, b)
+{
+	return a & b;
+});
+
+var _Bitwise_or = F2(function(a, b)
+{
+	return a | b;
+});
+
+var _Bitwise_xor = F2(function(a, b)
+{
+	return a ^ b;
+});
+
+function _Bitwise_complement(a)
+{
+	return ~a;
+};
+
+var _Bitwise_shiftLeftBy = F2(function(offset, a)
+{
+	return a << offset;
+});
+
+var _Bitwise_shiftRightBy = F2(function(offset, a)
+{
+	return a >> offset;
+});
+
+var _Bitwise_shiftRightZfBy = F2(function(offset, a)
+{
+	return a >>> offset;
+});
+
+
+
 function _Time_now(millisToPosix)
 {
 	return _Scheduler_binding(function(callback)
@@ -4424,43 +4461,6 @@ function _Time_getZoneName()
 		callback(_Scheduler_succeed(name));
 	});
 }
-
-
-
-var _Bitwise_and = F2(function(a, b)
-{
-	return a & b;
-});
-
-var _Bitwise_or = F2(function(a, b)
-{
-	return a | b;
-});
-
-var _Bitwise_xor = F2(function(a, b)
-{
-	return a ^ b;
-});
-
-function _Bitwise_complement(a)
-{
-	return ~a;
-};
-
-var _Bitwise_shiftLeftBy = F2(function(offset, a)
-{
-	return a << offset;
-});
-
-var _Bitwise_shiftRightBy = F2(function(offset, a)
-{
-	return a >> offset;
-});
-
-var _Bitwise_shiftRightZfBy = F2(function(offset, a)
-{
-	return a >>> offset;
-});
 var $elm$core$Basics$EQ = 1;
 var $elm$core$Basics$GT = 2;
 var $elm$core$Basics$LT = 0;
@@ -5245,12 +5245,140 @@ var $elm$core$Task$perform = F2(
 	});
 var $elm$browser$Browser$element = _Browser_element;
 var $author$project$Main$Setup = {$: 0};
-var $author$project$Main$defaultSettings = {G: 60, B: 3, O: 60, H: 15, v: 5};
+var $elm$json$Json$Decode$decodeValue = _Json_run;
+var $author$project$Main$defaultSettings = {C: 60, w: 3, I: 60, D: 15, r: 5};
 var $elm$core$Platform$Cmd$batch = _Platform_batch;
 var $elm$core$Platform$Cmd$none = $elm$core$Platform$Cmd$batch(_List_Nil);
-var $author$project$Main$init = function (_v0) {
+var $author$project$Main$RoundRest = 4;
+var $author$project$Main$Rounds = 3;
+var $author$project$Main$SetLength = 1;
+var $author$project$Main$SetRest = 2;
+var $author$project$Main$Sets = 0;
+var $author$project$Main$Settings = F5(
+	function (sets, setLength, setRest, rounds, roundRest) {
+		return {C: roundRest, w: rounds, I: setLength, D: setRest, r: sets};
+	});
+var $elm$core$Basics$clamp = F3(
+	function (low, high, number) {
+		return (_Utils_cmp(number, low) < 0) ? low : ((_Utils_cmp(number, high) > 0) ? high : number);
+	});
+var $elm$json$Json$Decode$field = _Json_decodeField;
+var $author$project$Main$get = F2(
+	function (field, s) {
+		switch (field) {
+			case 0:
+				return s.r;
+			case 1:
+				return s.I;
+			case 2:
+				return s.D;
+			case 3:
+				return s.w;
+			default:
+				return s.C;
+		}
+	});
+var $elm$json$Json$Decode$int = _Json_decodeInt;
+var $elm$json$Json$Decode$map5 = _Json_map5;
+var $elm$json$Json$Decode$oneOf = _Json_oneOf;
+var $author$project$Main$Spec = F5(
+	function (label, step, min, max, format) {
+		return {ai: format, T: label, U: max, V: min, az: step};
+	});
+var $elm$core$Basics$modBy = _Basics_modBy;
+var $elm$core$String$cons = _String_cons;
+var $elm$core$String$fromChar = function (_char) {
+	return A2($elm$core$String$cons, _char, '');
+};
+var $elm$core$Bitwise$and = _Bitwise_and;
+var $elm$core$Bitwise$shiftRightBy = _Bitwise_shiftRightBy;
+var $elm$core$String$repeatHelp = F3(
+	function (n, chunk, result) {
+		return (n <= 0) ? result : A3(
+			$elm$core$String$repeatHelp,
+			n >> 1,
+			_Utils_ap(chunk, chunk),
+			(!(n & 1)) ? result : _Utils_ap(result, chunk));
+	});
+var $elm$core$String$repeat = F2(
+	function (n, chunk) {
+		return A3($elm$core$String$repeatHelp, n, chunk, '');
+	});
+var $elm$core$String$padLeft = F3(
+	function (n, _char, string) {
+		return _Utils_ap(
+			A2(
+				$elm$core$String$repeat,
+				n - $elm$core$String$length(string),
+				$elm$core$String$fromChar(_char)),
+			string);
+	});
+var $author$project$Main$formatTime = function (secs) {
+	return $elm$core$String$fromInt((secs / 60) | 0) + (':' + A3(
+		$elm$core$String$padLeft,
+		2,
+		'0',
+		$elm$core$String$fromInt(
+			A2($elm$core$Basics$modBy, 60, secs))));
+};
+var $author$project$Main$spec = function (field) {
+	switch (field) {
+		case 0:
+			return A5($author$project$Main$Spec, 'Sets', 1, 1, 50, $elm$core$String$fromInt);
+		case 1:
+			return A5($author$project$Main$Spec, 'Set length', 5, 5, 3600, $author$project$Main$formatTime);
+		case 2:
+			return A5($author$project$Main$Spec, 'Rest between sets', 5, 0, 600, $author$project$Main$formatTime);
+		case 3:
+			return A5($author$project$Main$Spec, 'Rounds', 1, 1, 20, $elm$core$String$fromInt);
+		default:
+			return A5($author$project$Main$Spec, 'Rest between rounds', 15, 0, 1800, $author$project$Main$formatTime);
+	}
+};
+var $author$project$Main$settingsDecoder = function () {
+	var fieldOr = F2(
+		function (field, name) {
+			return A2(
+				$elm$json$Json$Decode$map,
+				A2(
+					$elm$core$Basics$clamp,
+					$author$project$Main$spec(field).V,
+					$author$project$Main$spec(field).U),
+				$elm$json$Json$Decode$oneOf(
+					_List_fromArray(
+						[
+							A2($elm$json$Json$Decode$field, name, $elm$json$Json$Decode$int),
+							$elm$json$Json$Decode$succeed(
+							A2($author$project$Main$get, field, $author$project$Main$defaultSettings))
+						])));
+		});
+	return A6(
+		$elm$json$Json$Decode$map5,
+		$author$project$Main$Settings,
+		A2(fieldOr, 0, 'sets'),
+		A2(fieldOr, 1, 'setLength'),
+		A2(fieldOr, 2, 'setRest'),
+		A2(fieldOr, 3, 'rounds'),
+		A2(fieldOr, 4, 'roundRest'));
+}();
+var $elm$core$Result$withDefault = F2(
+	function (def, result) {
+		if (!result.$) {
+			var a = result.a;
+			return a;
+		} else {
+			return def;
+		}
+	});
+var $author$project$Main$init = function (flags) {
 	return _Utils_Tuple2(
-		{q: $author$project$Main$Setup, w: $author$project$Main$defaultSettings},
+		{
+			q: $author$project$Main$Setup,
+			x: A2(
+				$elm$core$Result$withDefault,
+				$author$project$Main$defaultSettings,
+				A2($elm$json$Json$Decode$decodeValue, $author$project$Main$settingsDecoder, flags))
+		},
 		$elm$core$Platform$Cmd$none);
 };
 var $author$project$Main$Tick = function (a) {
@@ -5671,7 +5799,7 @@ var $elm$time$Time$every = F2(
 	});
 var $elm$core$Basics$ge = _Utils_ge;
 var $author$project$Main$isFinished = function (run) {
-	return _Utils_cmp(run.n, run.J) > -1;
+	return _Utils_cmp(run.n, run.K) > -1;
 };
 var $elm$core$Platform$Sub$batch = _Platform_batch;
 var $elm$core$Platform$Sub$none = $elm$core$Platform$Sub$batch(_List_Nil);
@@ -5740,26 +5868,26 @@ var $elm$core$Maybe$withDefault = F2(
 	});
 var $author$project$Main$advance = F2(
 	function (now, run) {
-		var _v0 = run.E;
+		var _v0 = run.G;
 		if (_v0.$ === 1) {
 			return _Utils_Tuple2(
 				_Utils_update(
 					run,
 					{
-						E: $elm$core$Maybe$Just(now)
+						G: $elm$core$Maybe$Just(now)
 					}),
 				$elm$core$Platform$Cmd$none);
 		} else {
 			var prev = _v0.a;
 			var elapsed = A2(
 				$elm$core$Basics$min,
-				run.J,
+				run.K,
 				run.n + A2($elm$core$Basics$max, 0, now - prev));
 			var next = _Utils_update(
 				run,
 				{
 					n: elapsed,
-					E: $elm$core$Maybe$Just(now)
+					G: $elm$core$Maybe$Just(now)
 				});
 			var due = $elm$core$List$head(
 				$elm$core$List$reverse(
@@ -5772,7 +5900,7 @@ var $author$project$Main$advance = F2(
 								var t = _v1.a;
 								return (_Utils_cmp(t, run.n) > 0) && (_Utils_cmp(t, elapsed) < 1);
 							},
-							run.V))));
+							run.X))));
 			return _Utils_Tuple2(
 				next,
 				$elm$core$Platform$Cmd$batch(
@@ -5786,25 +5914,41 @@ var $author$project$Main$advance = F2(
 						])));
 		}
 	});
-var $elm$core$Basics$clamp = F3(
-	function (low, high, number) {
-		return (_Utils_cmp(number, low) < 0) ? low : ((_Utils_cmp(number, high) > 0) ? high : number);
-	});
-var $author$project$Main$get = F2(
-	function (field, s) {
-		switch (field) {
-			case 0:
-				return s.v;
-			case 1:
-				return s.O;
-			case 2:
-				return s.H;
-			case 3:
-				return s.B;
-			default:
-				return s.G;
-		}
-	});
+var $elm$json$Json$Encode$int = _Json_wrap;
+var $elm$json$Json$Encode$object = function (pairs) {
+	return _Json_wrap(
+		A3(
+			$elm$core$List$foldl,
+			F2(
+				function (_v0, obj) {
+					var k = _v0.a;
+					var v = _v0.b;
+					return A3(_Json_addField, k, v, obj);
+				}),
+			_Json_emptyObject(0),
+			pairs));
+};
+var $author$project$Main$encodeSettings = function (s) {
+	return $elm$json$Json$Encode$object(
+		_List_fromArray(
+			[
+				_Utils_Tuple2(
+				'sets',
+				$elm$json$Json$Encode$int(s.r)),
+				_Utils_Tuple2(
+				'setLength',
+				$elm$json$Json$Encode$int(s.I)),
+				_Utils_Tuple2(
+				'setRest',
+				$elm$json$Json$Encode$int(s.D)),
+				_Utils_Tuple2(
+				'rounds',
+				$elm$json$Json$Encode$int(s.w)),
+				_Utils_Tuple2(
+				'roundRest',
+				$elm$json$Json$Encode$int(s.C))
+			]));
+};
 var $author$project$Main$Rest = 1;
 var $author$project$Main$RoundBreak = 2;
 var $author$project$Main$Work = 0;
@@ -5840,16 +5984,16 @@ var $author$project$Main$buildPhases = function (s) {
 		});
 	var phase = F4(
 		function (kind, r, n, seconds) {
-			return {f: seconds * 1000, M: kind, F: r, U: n, m: 0};
+			return {f: seconds * 1000, N: kind, H: r, W: n, m: 0};
 		});
 	var setPhases = F2(
 		function (r, n) {
 			return A2(
 				$elm$core$List$cons,
-				A4(phase, 0, r, n, s.O),
-				((_Utils_cmp(n, s.v) < 0) && (s.H > 0)) ? _List_fromArray(
+				A4(phase, 0, r, n, s.I),
+				((_Utils_cmp(n, s.r) < 0) && (s.D > 0)) ? _List_fromArray(
 					[
-						A4(phase, 1, r, n, s.H)
+						A4(phase, 1, r, n, s.D)
 					]) : _List_Nil);
 		});
 	var roundPhases = function (r) {
@@ -5857,10 +6001,10 @@ var $author$project$Main$buildPhases = function (s) {
 			A2(
 				$elm$core$List$concatMap,
 				setPhases(r),
-				A2($elm$core$List$range, 1, s.v)),
-			((_Utils_cmp(r, s.B) < 0) && (s.G > 0)) ? _List_fromArray(
+				A2($elm$core$List$range, 1, s.r)),
+			((_Utils_cmp(r, s.w) < 0) && (s.C > 0)) ? _List_fromArray(
 				[
-					A4(phase, 2, r, s.v, s.G)
+					A4(phase, 2, r, s.r, s.C)
 				]) : _List_Nil);
 	};
 	return $elm$core$List$reverse(
@@ -5871,7 +6015,7 @@ var $author$project$Main$buildPhases = function (s) {
 			A2(
 				$elm$core$List$concatMap,
 				roundPhases,
-				A2($elm$core$List$range, 1, s.B))).b);
+				A2($elm$core$List$range, 1, s.w))).b);
 };
 var $elm$core$Basics$neq = _Utils_notEqual;
 var $elm$core$List$sortBy = _List_sortBy;
@@ -5888,7 +6032,7 @@ var $author$project$Main$totalMs = function (phases) {
 var $author$project$Main$cueSchedule = function (phases) {
 	var total = $author$project$Main$totalMs(phases);
 	var forPhase = function (p) {
-		if (!(!p.M)) {
+		if (!(!p.N)) {
 			return (p.f > 10000) ? _List_fromArray(
 				[
 					_Utils_Tuple2((p.m + p.f) - 10000, 'warn')
@@ -5937,12 +6081,12 @@ var $author$project$Main$cueSchedule = function (phases) {
 var $author$project$Main$newRun = function (s) {
 	var phases = $author$project$Main$buildPhases(s);
 	return {
-		V: $author$project$Main$cueSchedule(phases),
+		X: $author$project$Main$cueSchedule(phases),
 		n: 0,
-		E: $elm$core$Maybe$Nothing,
+		G: $elm$core$Maybe$Nothing,
 		p: false,
 		_: phases,
-		J: $author$project$Main$totalMs(phases)
+		K: $author$project$Main$totalMs(phases)
 	};
 };
 var $elm$core$Basics$not = _Basics_not;
@@ -5950,85 +6094,32 @@ var $elm$time$Time$posixToMillis = function (_v0) {
 	var millis = _v0;
 	return millis;
 };
+var $author$project$Main$saveSettings = _Platform_outgoingPort('saveSettings', $elm$core$Basics$identity);
 var $author$project$Main$set = F3(
 	function (field, v, s) {
 		switch (field) {
 			case 0:
 				return _Utils_update(
 					s,
-					{v: v});
+					{r: v});
 			case 1:
 				return _Utils_update(
 					s,
-					{O: v});
+					{I: v});
 			case 2:
 				return _Utils_update(
 					s,
-					{H: v});
+					{D: v});
 			case 3:
 				return _Utils_update(
 					s,
-					{B: v});
+					{w: v});
 			default:
 				return _Utils_update(
 					s,
-					{G: v});
+					{C: v});
 		}
 	});
-var $author$project$Main$Spec = F5(
-	function (label, step, min, max, format) {
-		return {ai: format, T: label, W: max, Y: min, az: step};
-	});
-var $elm$core$Basics$modBy = _Basics_modBy;
-var $elm$core$String$cons = _String_cons;
-var $elm$core$String$fromChar = function (_char) {
-	return A2($elm$core$String$cons, _char, '');
-};
-var $elm$core$Bitwise$and = _Bitwise_and;
-var $elm$core$Bitwise$shiftRightBy = _Bitwise_shiftRightBy;
-var $elm$core$String$repeatHelp = F3(
-	function (n, chunk, result) {
-		return (n <= 0) ? result : A3(
-			$elm$core$String$repeatHelp,
-			n >> 1,
-			_Utils_ap(chunk, chunk),
-			(!(n & 1)) ? result : _Utils_ap(result, chunk));
-	});
-var $elm$core$String$repeat = F2(
-	function (n, chunk) {
-		return A3($elm$core$String$repeatHelp, n, chunk, '');
-	});
-var $elm$core$String$padLeft = F3(
-	function (n, _char, string) {
-		return _Utils_ap(
-			A2(
-				$elm$core$String$repeat,
-				n - $elm$core$String$length(string),
-				$elm$core$String$fromChar(_char)),
-			string);
-	});
-var $author$project$Main$formatTime = function (secs) {
-	return $elm$core$String$fromInt((secs / 60) | 0) + (':' + A3(
-		$elm$core$String$padLeft,
-		2,
-		'0',
-		$elm$core$String$fromInt(
-			A2($elm$core$Basics$modBy, 60, secs))));
-};
-var $author$project$Main$spec = function (field) {
-	switch (field) {
-		case 0:
-			return A5($author$project$Main$Spec, 'Sets', 1, 1, 50, $elm$core$String$fromInt);
-		case 1:
-			return A5($author$project$Main$Spec, 'Set length', 5, 5, 3600, $author$project$Main$formatTime);
-		case 2:
-			return A5($author$project$Main$Spec, 'Rest between sets', 5, 0, 600, $author$project$Main$formatTime);
-		case 3:
-			return A5($author$project$Main$Spec, 'Rounds', 1, 1, 20, $elm$core$String$fromInt);
-		default:
-			return A5($author$project$Main$Spec, 'Rest between rounds', 15, 0, 1800, $author$project$Main$formatTime);
-	}
-};
 var $author$project$Main$tickNow = A2($elm$core$Task$perform, $author$project$Main$Tick, $elm$time$Time$now);
 var $author$project$Main$update = F2(
 	function (msg, model) {
@@ -6045,16 +6136,16 @@ var $author$project$Main$update = F2(
 						var sp = $author$project$Main$spec(field);
 						var v = A3(
 							$elm$core$Basics$clamp,
-							sp.Y,
-							sp.W,
-							A2($author$project$Main$get, field, model.w) + (direction * sp.az));
+							sp.V,
+							sp.U,
+							A2($author$project$Main$get, field, model.x) + (direction * sp.az));
+						var settings = A3($author$project$Main$set, field, v, model.x);
 						return _Utils_Tuple2(
 							_Utils_update(
 								model,
-								{
-									w: A3($author$project$Main$set, field, v, model.w)
-								}),
-							$elm$core$Platform$Cmd$none);
+								{x: settings}),
+							$author$project$Main$saveSettings(
+								$author$project$Main$encodeSettings(settings)));
 					case 1:
 						var _v3 = _v0.a;
 						var _v4 = _v0.b;
@@ -6063,7 +6154,7 @@ var $author$project$Main$update = F2(
 								model,
 								{
 									q: $author$project$Main$Running(
-										$author$project$Main$newRun(model.w))
+										$author$project$Main$newRun(model.x))
 								}),
 							$elm$core$Platform$Cmd$batch(
 								_List_fromArray(
@@ -6087,7 +6178,7 @@ var $author$project$Main$update = F2(
 									q: $author$project$Main$Running(
 										_Utils_update(
 											run,
-											{E: $elm$core$Maybe$Nothing, p: !run.p}))
+											{G: $elm$core$Maybe$Nothing, p: !run.p}))
 								}),
 							run.p ? $author$project$Main$tickNow : $elm$core$Platform$Cmd$none);
 					case 3:
@@ -6120,6 +6211,7 @@ var $author$project$Main$update = F2(
 		}
 		return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
 	});
+var $elm$json$Json$Decode$value = _Json_decodeValue;
 var $author$project$Main$current = function (run) {
 	var go = function (list) {
 		go:
@@ -6214,7 +6306,7 @@ var $author$project$Main$viewDone = function (run) {
 						_List_fromArray(
 							[
 								$elm$html$Html$text(
-								$author$project$Main$formatTime((run.J / 1000) | 0))
+								$author$project$Main$formatTime((run.K / 1000) | 0))
 							])),
 						A2(
 						$elm$html$Html$div,
@@ -6269,10 +6361,10 @@ var $author$project$Main$describeNext = F2(
 			return 'Last set';
 		} else {
 			var n = next.a;
-			var _v1 = n.M;
+			var _v1 = n.N;
 			switch (_v1) {
 				case 0:
-					return (!_Utils_eq(n.F, phase.F)) ? ('Next: round ' + ($elm$core$String$fromInt(n.F) + ', set 1')) : ('Next: set ' + $elm$core$String$fromInt(n.U));
+					return (!_Utils_eq(n.H, phase.H)) ? ('Next: round ' + ($elm$core$String$fromInt(n.H) + ', set 1')) : ('Next: set ' + $elm$core$String$fromInt(n.W));
 				case 1:
 					return 'Next: rest ' + $author$project$Main$formatTime((n.f / 1000) | 0);
 				default:
@@ -6289,7 +6381,7 @@ var $author$project$Main$viewRunning = F4(
 		var inPhase = run.n - phase.m;
 		var progress = (100 * inPhase) / phase.f;
 		var _v0 = function () {
-			var _v1 = phase.M;
+			var _v1 = phase.N;
 			switch (_v1) {
 				case 0:
 					return _Utils_Tuple2('WORK', 'phase-work');
@@ -6334,7 +6426,7 @@ var $author$project$Main$viewRunning = F4(
 									_List_fromArray(
 										[
 											$elm$html$Html$text(
-											'Round ' + ($elm$core$String$fromInt(phase.F) + (' / ' + $elm$core$String$fromInt(s.B))))
+											'Round ' + ($elm$core$String$fromInt(phase.H) + (' / ' + $elm$core$String$fromInt(s.w))))
 										])),
 									A2(
 									$elm$html$Html$span,
@@ -6342,7 +6434,7 @@ var $author$project$Main$viewRunning = F4(
 									_List_fromArray(
 										[
 											$elm$html$Html$text(
-											'Set ' + ($elm$core$String$fromInt(phase.U) + (' / ' + $elm$core$String$fromInt(s.v))))
+											'Set ' + ($elm$core$String$fromInt(phase.W) + (' / ' + $elm$core$String$fromInt(s.r))))
 										]))
 								]))
 						])),
@@ -6418,7 +6510,7 @@ var $author$project$Main$viewRunning = F4(
 								[
 									$elm$html$Html$text(
 									'Total left ' + $author$project$Main$formatTime(
-										$author$project$Main$ceilSeconds(run.J - run.n)))
+										$author$project$Main$ceilSeconds(run.K - run.n)))
 								]))
 						])),
 					A2(
@@ -6455,11 +6547,6 @@ var $author$project$Main$viewRunning = F4(
 						]))
 				]));
 	});
-var $author$project$Main$RoundRest = 4;
-var $author$project$Main$Rounds = 3;
-var $author$project$Main$SetLength = 1;
-var $author$project$Main$SetRest = 2;
-var $author$project$Main$Sets = 0;
 var $author$project$Main$Start = {$: 1};
 var $elm$html$Html$h1 = _VirtualDom_node('h1');
 var $author$project$Main$Adjust = F2(
@@ -6523,7 +6610,7 @@ var $author$project$Main$viewRow = F2(
 									$elm$html$Html$Events$onClick(
 									A2($author$project$Main$Adjust, field, -1)),
 									$elm$html$Html$Attributes$disabled(
-									_Utils_cmp(v, sp.Y) < 1),
+									_Utils_cmp(v, sp.V) < 1),
 									A2($elm$html$Html$Attributes$attribute, 'aria-label', 'Decrease ' + sp.T)
 								]),
 							_List_fromArray(
@@ -6549,7 +6636,7 @@ var $author$project$Main$viewRow = F2(
 									$elm$html$Html$Events$onClick(
 									A2($author$project$Main$Adjust, field, 1)),
 									$elm$html$Html$Attributes$disabled(
-									_Utils_cmp(v, sp.W) > -1),
+									_Utils_cmp(v, sp.U) > -1),
 									A2($elm$html$Html$Attributes$attribute, 'aria-label', 'Increase ' + sp.T)
 								]),
 							_List_fromArray(
@@ -6646,7 +6733,7 @@ var $author$project$Main$viewSetup = function (s) {
 var $author$project$Main$view = function (model) {
 	var _v0 = model.q;
 	if (!_v0.$) {
-		return $author$project$Main$viewSetup(model.w);
+		return $author$project$Main$viewSetup(model.x);
 	} else {
 		var run = _v0.a;
 		var _v1 = $author$project$Main$current(run);
@@ -6654,7 +6741,7 @@ var $author$project$Main$view = function (model) {
 			var _v2 = _v1.a;
 			var phase = _v2.a;
 			var next = _v2.b;
-			return A4($author$project$Main$viewRunning, model.w, run, phase, next);
+			return A4($author$project$Main$viewRunning, model.x, run, phase, next);
 		} else {
 			return $author$project$Main$viewDone(run);
 		}
@@ -6662,5 +6749,4 @@ var $author$project$Main$view = function (model) {
 };
 var $author$project$Main$main = $elm$browser$Browser$element(
 	{aP: $author$project$Main$init, aV: $author$project$Main$subscriptions, aX: $author$project$Main$update, aY: $author$project$Main$view});
-_Platform_export({'Main':{'init':$author$project$Main$main(
-	$elm$json$Json$Decode$succeed(0))(0)}});}(this));
+_Platform_export({'Main':{'init':$author$project$Main$main($elm$json$Json$Decode$value)(0)}});}(this));

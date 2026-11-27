@@ -1,4 +1,26 @@
-const app = Elm.Main.init({ node: document.getElementById("app") });
+// ---- Saved settings ----
+// A Home Screen app keeps its own storage, which iOS doesn't clear the way it
+// can for websites in Safari.
+
+const SETTINGS_KEY = "practice-timer.settings";
+
+function loadSettings() {
+  try {
+    return JSON.parse(localStorage.getItem(SETTINGS_KEY));
+  } catch {
+    return null;
+  }
+}
+
+const app = Elm.Main.init({ node: document.getElementById("app"), flags: loadSettings() });
+
+app.ports.saveSettings?.subscribe((settings) => {
+  try {
+    localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+  } catch (e) {
+    console.warn("Could not save settings", e);
+  }
+});
 
 // ---- Sound cues (Web Audio, no files needed) ----
 

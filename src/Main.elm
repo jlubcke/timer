@@ -4,6 +4,8 @@ import Browser
 import Html exposing (Html, button, div, footer, h1, header, main_, span, text)
 import Html.Attributes exposing (attribute, class, classList, disabled, style)
 import Html.Events exposing (onClick)
+import Json.Decode as Decode exposing (Decoder)
+import Json.Encode as Encode
 import Task
 import Time
 
@@ -20,6 +22,11 @@ port cue : String -> Cmd msg
 {-| Keep the screen awake while a session is running.
 -}
 port keepAwake : Bool -> Cmd msg
+
+
+{-| Store the settings so they are back next time the app opens.
+-}
+port saveSettings : Encode.Value -> Cmd msg
 
 
 
@@ -255,9 +262,44 @@ type alias Model =
     }
 
 
-init : () -> ( Model, Cmd Msg )
-init _ =
-    ( { settings = defaultSettings, screen = Setup }, Cmd.none )
+{-| Flags are the settings saved last time (or null on first use).
+-}
+init : Decode.Value -> ( Model, Cmd Msg )
+init flags =
+    ( { settings = Decode.decodeValue settingsDecoder flags |> Result.withDefault defaultSettings
+      , screen = Setup
+      }
+    , Cmd.none
+    )
+
+
+{-| Missing or out-of-range values fall back to the default / nearest limit,
+so an old or damaged save never breaks the app.
+-}
+settingsDecoder : Decoder Settings
+settingsDecoder =
+    let
+        fieldOr field name =
+            Decode.oneOf [ Decode.field name Decode.int, Decode.succeed (get field defaultSettings) ]
+                |> Decode.map (clamp (spec field).min (spec field).max)
+    in
+    Decode.map5 Settings
+        (fieldOr Sets "sets")
+        (fieldOr SetLength "setLength")
+        (fieldOr SetRest "setRest")
+        (fieldOr Rounds "rounds")
+        (fieldOr RoundRest "roundRest")
+
+
+encodeSettings : Settings -> Encode.Value
+encodeSettings s =
+    Encode.object
+        [ ( "sets", Encode.int s.sets )
+        , ( "setLength", Encode.int s.setLength )
+        , ( "setRest", Encode.int s.setRest )
+        , ( "rounds", Encode.int s.rounds )
+        , ( "roundRest", Encode.int s.roundRest )
+        ]
 
 
 newRun : Settings -> Run
@@ -322,8 +364,11 @@ update msg model =
 
                 v =
                     get field model.settings + direction * sp.step |> clamp sp.min sp.max
+
+                settings =
+                    set field v model.settings
             in
-            ( { model | settings = set field v model.settings }, Cmd.none )
+            ( { model | settings = settings }, saveSettings (encodeSettings settings) )
 
         ( Start, Setup ) ->
             -- Played straight from the tap, which is also what unlocks audio on iOS.
@@ -593,7 +638,7 @@ viewDone run =
 -- MAIN
 
 
-main : Program () Model Msg
+main : Program Decode.Value Model Msg
 main =
     Browser.element
         { init = init
