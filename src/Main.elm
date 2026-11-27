@@ -12,7 +12,7 @@ import Time
 -- PORTS (implemented in public/main.js)
 
 
-{-| Play a sound cue: "start", "half", "tick", "end", "done".
+{-| Play a sound cue: "start", "half", "warn", "tick", "end", "done".
 -}
 port cue : String -> Cmd msg
 
@@ -182,7 +182,8 @@ totalMs phases =
 
 {-| When each sound plays, in ms from session start. For every set: a start
 cue, a halfway cue (sets longer than 10 s), then five beeps marking the last
-seconds — four ticks and a final longer tone at 0.
+seconds — four ticks and a final longer tone at 0. Rests longer than 10 s
+get a warning 10 s before they end.
 -}
 cueSchedule : List Phase -> List ( Int, String )
 cueSchedule phases =
@@ -192,7 +193,11 @@ cueSchedule phases =
 
         forPhase p =
             if p.kind /= Work then
-                []
+                if p.duration > 10000 then
+                    [ ( p.start + p.duration - 10000, "warn" ) ]
+
+                else
+                    []
 
             else
                 let

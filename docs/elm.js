@@ -784,11 +784,11 @@ function _Debug_crash_UNUSED(identifier, fact1, fact2, fact3, fact4)
 
 function _Debug_regionToString(region)
 {
-	if (region.q.N === region.ag.N)
+	if (region.m.N === region.ag.N)
 	{
-		return 'on line ' + region.q.N;
+		return 'on line ' + region.m.N;
 	}
-	return 'on lines ' + region.q.N + ' through ' + region.ag.N;
+	return 'on lines ' + region.m.N + ' through ' + region.ag.N;
 }
 
 
@@ -5250,7 +5250,7 @@ var $elm$core$Platform$Cmd$batch = _Platform_batch;
 var $elm$core$Platform$Cmd$none = $elm$core$Platform$Cmd$batch(_List_Nil);
 var $author$project$Main$init = function (_v0) {
 	return _Utils_Tuple2(
-		{p: $author$project$Main$Setup, w: $author$project$Main$defaultSettings},
+		{q: $author$project$Main$Setup, w: $author$project$Main$defaultSettings},
 		$elm$core$Platform$Cmd$none);
 };
 var $author$project$Main$Tick = function (a) {
@@ -5671,15 +5671,15 @@ var $elm$time$Time$every = F2(
 	});
 var $elm$core$Basics$ge = _Utils_ge;
 var $author$project$Main$isFinished = function (run) {
-	return _Utils_cmp(run.m, run.J) > -1;
+	return _Utils_cmp(run.n, run.J) > -1;
 };
 var $elm$core$Platform$Sub$batch = _Platform_batch;
 var $elm$core$Platform$Sub$none = $elm$core$Platform$Sub$batch(_List_Nil);
 var $author$project$Main$subscriptions = function (model) {
-	var _v0 = model.p;
+	var _v0 = model.q;
 	if (_v0.$ === 1) {
 		var run = _v0.a;
-		return (run.o || $author$project$Main$isFinished(run)) ? $elm$core$Platform$Sub$none : A2($elm$time$Time$every, 100, $author$project$Main$Tick);
+		return (run.p || $author$project$Main$isFinished(run)) ? $elm$core$Platform$Sub$none : A2($elm$time$Time$every, 100, $author$project$Main$Tick);
 	} else {
 		return $elm$core$Platform$Sub$none;
 	}
@@ -5754,11 +5754,11 @@ var $author$project$Main$advance = F2(
 			var elapsed = A2(
 				$elm$core$Basics$min,
 				run.J,
-				run.m + A2($elm$core$Basics$max, 0, now - prev));
+				run.n + A2($elm$core$Basics$max, 0, now - prev));
 			var next = _Utils_update(
 				run,
 				{
-					m: elapsed,
+					n: elapsed,
 					E: $elm$core$Maybe$Just(now)
 				});
 			var due = $elm$core$List$head(
@@ -5770,7 +5770,7 @@ var $author$project$Main$advance = F2(
 							$elm$core$List$filter,
 							function (_v1) {
 								var t = _v1.a;
-								return (_Utils_cmp(t, run.m) > 0) && (_Utils_cmp(t, elapsed) < 1);
+								return (_Utils_cmp(t, run.n) > 0) && (_Utils_cmp(t, elapsed) < 1);
 							},
 							run.V))));
 			return _Utils_Tuple2(
@@ -5830,17 +5830,17 @@ var $author$project$Main$buildPhases = function (s) {
 			var t = _v0.a;
 			var acc = _v0.b;
 			return _Utils_Tuple2(
-				t + p.g,
+				t + p.f,
 				A2(
 					$elm$core$List$cons,
 					_Utils_update(
 						p,
-						{q: t}),
+						{m: t}),
 					acc));
 		});
 	var phase = F4(
 		function (kind, r, n, seconds) {
-			return {g: seconds * 1000, M: kind, F: r, U: n, q: 0};
+			return {f: seconds * 1000, M: kind, F: r, U: n, m: 0};
 		});
 	var setPhases = F2(
 		function (r, n) {
@@ -5880,7 +5880,7 @@ var $author$project$Main$totalMs = function (phases) {
 		$elm$core$List$foldl,
 		F2(
 			function (p, acc) {
-				return acc + p.g;
+				return acc + p.f;
 			}),
 		0,
 		phases);
@@ -5889,13 +5889,16 @@ var $author$project$Main$cueSchedule = function (phases) {
 	var total = $author$project$Main$totalMs(phases);
 	var forPhase = function (p) {
 		if (!(!p.M)) {
-			return _List_Nil;
-		} else {
-			var half = (p.g > 10000) ? _List_fromArray(
+			return (p.f > 10000) ? _List_fromArray(
 				[
-					_Utils_Tuple2(p.q + ((p.g / 2) | 0), 'half')
+					_Utils_Tuple2((p.m + p.f) - 10000, 'warn')
 				]) : _List_Nil;
-			var end = p.q + p.g;
+		} else {
+			var half = (p.f > 10000) ? _List_fromArray(
+				[
+					_Utils_Tuple2(p.m + ((p.f / 2) | 0), 'half')
+				]) : _List_Nil;
+			var end = p.m + p.f;
 			var _final = (_Utils_cmp(end, total) > -1) ? 'done' : 'end';
 			var ticks = A2(
 				$elm$core$List$map,
@@ -5905,7 +5908,7 @@ var $author$project$Main$cueSchedule = function (phases) {
 				A2(
 					$elm$core$List$filter,
 					function (t) {
-						return _Utils_cmp(t, p.q) > 0;
+						return _Utils_cmp(t, p.m) > 0;
 					},
 					A2(
 						$elm$core$List$map,
@@ -5915,7 +5918,7 @@ var $author$project$Main$cueSchedule = function (phases) {
 						A2($elm$core$List$range, 1, 4))));
 			return A2(
 				$elm$core$List$cons,
-				_Utils_Tuple2(p.q, 'start'),
+				_Utils_Tuple2(p.m, 'start'),
 				_Utils_ap(
 					half,
 					_Utils_ap(
@@ -5935,9 +5938,9 @@ var $author$project$Main$newRun = function (s) {
 	var phases = $author$project$Main$buildPhases(s);
 	return {
 		V: $author$project$Main$cueSchedule(phases),
-		m: 0,
+		n: 0,
 		E: $elm$core$Maybe$Nothing,
-		o: false,
+		p: false,
 		_: phases,
 		J: $author$project$Main$totalMs(phases)
 	};
@@ -6029,7 +6032,7 @@ var $author$project$Main$spec = function (field) {
 var $author$project$Main$tickNow = A2($elm$core$Task$perform, $author$project$Main$Tick, $elm$time$Time$now);
 var $author$project$Main$update = F2(
 	function (msg, model) {
-		var _v0 = _Utils_Tuple2(msg, model.p);
+		var _v0 = _Utils_Tuple2(msg, model.q);
 		_v0$5:
 		while (true) {
 			if (!_v0.b.$) {
@@ -6059,7 +6062,7 @@ var $author$project$Main$update = F2(
 							_Utils_update(
 								model,
 								{
-									p: $author$project$Main$Running(
+									q: $author$project$Main$Running(
 										$author$project$Main$newRun(model.w))
 								}),
 							$elm$core$Platform$Cmd$batch(
@@ -6081,18 +6084,18 @@ var $author$project$Main$update = F2(
 							_Utils_update(
 								model,
 								{
-									p: $author$project$Main$Running(
+									q: $author$project$Main$Running(
 										_Utils_update(
 											run,
-											{E: $elm$core$Maybe$Nothing, o: !run.o}))
+											{E: $elm$core$Maybe$Nothing, p: !run.p}))
 								}),
-							run.o ? $author$project$Main$tickNow : $elm$core$Platform$Cmd$none);
+							run.p ? $author$project$Main$tickNow : $elm$core$Platform$Cmd$none);
 					case 3:
 						var _v6 = _v0.a;
 						return _Utils_Tuple2(
 							_Utils_update(
 								model,
-								{p: $author$project$Main$Setup}),
+								{q: $author$project$Main$Setup}),
 							$author$project$Main$keepAwake(false));
 					case 4:
 						var now = _v0.a.a;
@@ -6107,7 +6110,7 @@ var $author$project$Main$update = F2(
 							_Utils_update(
 								model,
 								{
-									p: $author$project$Main$Running(next)
+									q: $author$project$Main$Running(next)
 								}),
 							cmd);
 					default:
@@ -6124,7 +6127,7 @@ var $author$project$Main$current = function (run) {
 			if (list.b) {
 				var p = list.a;
 				var rest = list.b;
-				if (_Utils_cmp(run.m, p.q + p.g) < 0) {
+				if (_Utils_cmp(run.n, p.m + p.f) < 0) {
 					return $elm$core$Maybe$Just(
 						_Utils_Tuple2(
 							p,
@@ -6271,9 +6274,9 @@ var $author$project$Main$describeNext = F2(
 				case 0:
 					return (!_Utils_eq(n.F, phase.F)) ? ('Next: round ' + ($elm$core$String$fromInt(n.F) + ', set 1')) : ('Next: set ' + $elm$core$String$fromInt(n.U));
 				case 1:
-					return 'Next: rest ' + $author$project$Main$formatTime((n.g / 1000) | 0);
+					return 'Next: rest ' + $author$project$Main$formatTime((n.f / 1000) | 0);
 				default:
-					return 'Next: round break ' + $author$project$Main$formatTime((n.g / 1000) | 0);
+					return 'Next: round break ' + $author$project$Main$formatTime((n.f / 1000) | 0);
 			}
 		}
 	});
@@ -6283,8 +6286,8 @@ var $elm$virtual_dom$VirtualDom$style = _VirtualDom_style;
 var $elm$html$Html$Attributes$style = $elm$virtual_dom$VirtualDom$style;
 var $author$project$Main$viewRunning = F4(
 	function (s, run, phase, next) {
-		var inPhase = run.m - phase.q;
-		var progress = (100 * inPhase) / phase.g;
+		var inPhase = run.n - phase.m;
+		var progress = (100 * inPhase) / phase.f;
 		var _v0 = function () {
 			var _v1 = phase.M;
 			switch (_v1) {
@@ -6307,7 +6310,7 @@ var $author$project$Main$viewRunning = F4(
 					$elm$html$Html$Attributes$classList(
 					_List_fromArray(
 						[
-							_Utils_Tuple2('paused', run.o)
+							_Utils_Tuple2('paused', run.p)
 						]))
 				]),
 			_List_fromArray(
@@ -6360,7 +6363,7 @@ var $author$project$Main$viewRunning = F4(
 							_List_fromArray(
 								[
 									$elm$html$Html$text(
-									run.o ? 'PAUSED' : label)
+									run.p ? 'PAUSED' : label)
 								])),
 							A2(
 							$elm$html$Html$div,
@@ -6372,7 +6375,7 @@ var $author$project$Main$viewRunning = F4(
 								[
 									$elm$html$Html$text(
 									$author$project$Main$formatTime(
-										$author$project$Main$ceilSeconds(phase.g - inPhase)))
+										$author$project$Main$ceilSeconds(phase.f - inPhase)))
 								])),
 							A2(
 							$elm$html$Html$div,
@@ -6415,7 +6418,7 @@ var $author$project$Main$viewRunning = F4(
 								[
 									$elm$html$Html$text(
 									'Total left ' + $author$project$Main$formatTime(
-										$author$project$Main$ceilSeconds(run.J - run.m)))
+										$author$project$Main$ceilSeconds(run.J - run.n)))
 								]))
 						])),
 					A2(
@@ -6436,7 +6439,7 @@ var $author$project$Main$viewRunning = F4(
 							_List_fromArray(
 								[
 									$elm$html$Html$text(
-									run.o ? 'Resume' : 'Pause')
+									run.p ? 'Resume' : 'Pause')
 								])),
 							A2(
 							$elm$html$Html$button,
@@ -6641,7 +6644,7 @@ var $author$project$Main$viewSetup = function (s) {
 			]));
 };
 var $author$project$Main$view = function (model) {
-	var _v0 = model.p;
+	var _v0 = model.q;
 	if (!_v0.$) {
 		return $author$project$Main$viewSetup(model.w);
 	} else {

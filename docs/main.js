@@ -14,8 +14,8 @@ function audio() {
 // iOS only allows audio to start inside a user gesture; unlock on every tap.
 ["touchend", "click"].forEach((type) => document.addEventListener(type, audio, { passive: true }));
 
-function beep(freq, duration, delay = 0, volume = 0.5) {
-  const c = audio();
+// Plain sine beep (the final five-beep countdown).
+function beep(c, freq, duration, delay = 0, volume = 0.5) {
   const t = c.currentTime + delay;
   const osc = c.createOscillator();
   const gain = c.createGain();
@@ -29,28 +29,86 @@ function beep(freq, duration, delay = 0, volume = 0.5) {
   osc.stop(t + duration + 0.05);
 }
 
+// Compressor + make-up gain shared by the punchy cues: louder without harsh clipping.
+function punchBus(c) {
+  if (!c._punchBus) {
+    const comp = c.createDynamicsCompressor();
+    comp.threshold.value = -24;
+    comp.knee.value = 6;
+    comp.ratio.value = 8;
+    comp.attack.value = 0.002;
+    comp.release.value = 0.1;
+    const makeup = c.createGain();
+    makeup.gain.value = 1.7;
+    comp.connect(makeup).connect(c.destination);
+    c._punchBus = comp;
+  }
+  return c._punchBus;
+}
+
+// Fuller tone: bright low-passed sawtooth plus a sine an octave below,
+// hard attack and a sustained body before the release.
+function punch(c, freq, duration, delay = 0) {
+  const t = c.currentTime + delay;
+  const env = c.createGain();
+  env.gain.setValueAtTime(0.0001, t);
+  env.gain.exponentialRampToValueAtTime(1, t + 0.005);
+  env.gain.setValueAtTime(1, t + duration * 0.6);
+  env.gain.exponentialRampToValueAtTime(0.0001, t + duration);
+  env.connect(punchBus(c));
+
+  const filter = c.createBiquadFilter();
+  filter.type = "lowpass";
+  filter.frequency.value = freq * 4;
+
+  const layers = [
+    { type: "sawtooth", freq, level: 0.6, through: filter },
+    { type: "sine", freq: freq / 2, level: 0.7 },
+  ];
+  filter.connect(env);
+  for (const l of layers) {
+    const osc = c.createOscillator();
+    const gain = c.createGain();
+    osc.type = l.type;
+    osc.frequency.value = l.freq;
+    gain.gain.value = l.level;
+    osc.connect(gain).connect(l.through ?? env);
+    osc.start(t);
+    osc.stop(t + duration + 0.05);
+  }
+}
+
 const cues = {
   // Start of a set: rising two-tone.
-  start: () => {
-    beep(880, 0.15);
-    beep(1320, 0.3, 0.18);
+  start: (c) => {
+    punch(c, 660, 0.2);
+    punch(c, 990, 0.45, 0.22);
   },
   // Halfway through a set: one mid tone.
-  half: () => beep(660, 0.3),
+  half: (c) => punch(c, 784, 0.4),
+  // 10 s before a rest ends: double knock, "get ready".
+  warn: (c) => {
+    punch(c, 587, 0.15);
+    punch(c, 587, 0.35, 0.2);
+  },
   // 4, 3, 2, 1 seconds left.
-  tick: () => beep(1000, 0.12),
+  tick: (c) => beep(c, 1000, 0.12),
   // 0: end of the set (fifth beep, longer).
-  end: () => beep(1000, 0.6),
+  end: (c) => beep(c, 1000, 0.6),
   // End of the whole session.
-  done: () => {
-    beep(880, 0.2);
-    beep(1100, 0.2, 0.22);
-    beep(1320, 0.6, 0.44);
+  done: (c) => {
+    punch(c, 660, 0.2);
+    punch(c, 880, 0.2, 0.22);
+    punch(c, 1320, 0.7, 0.44);
   },
 };
 
+function play(name, c = audio()) {
+  cues[name]?.(c);
+}
+
 if (app.ports.cue) {
-  app.ports.cue.subscribe((name) => cues[name]?.());
+  app.ports.cue.subscribe((name) => play(name));
 }
 
 // ---- Keep the screen awake while running ----

@@ -1,5 +1,5 @@
 // Network-first: always fresh when online, falls back to cache when offline.
-const CACHE = "practice-timer-v2";
+const CACHE = "practice-timer-v3";
 const SHELL = [
   "./",
   "./index.html",
@@ -30,8 +30,10 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET" || new URL(req.url).origin !== location.origin) return;
+  // "no-cache" revalidates with the server, so a new deploy shows up on the
+  // next launch instead of after GitHub Pages' 10-minute HTTP cache expires.
   event.respondWith(
-    fetch(req)
+    fetch(req, { cache: "no-cache" })
       .then((res) => {
         const copy = res.clone();
         caches.open(CACHE).then((c) => c.put(req, copy));
