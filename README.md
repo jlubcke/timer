@@ -14,14 +14,15 @@ npm run dev     # builds and serves on http://127.0.0.1:8000
 ## Layout
 
 - `src/Main.elm` – the app (settings, timer, views)
-- `public/` – everything that gets deployed: `index.html`, `style.css`, `main.js` (ports: sound cues via Web Audio, screen wake lock), `sw.js` (offline), manifest and icons
-- `.github/workflows/deploy.yml` – builds and deploys `public/` on push to `main`
+- `docs/` – the static site served by GitHub Pages: `index.html`, `style.css`, `main.js` (ports: sound cues via Web Audio, screen wake lock), `sw.js` (offline), manifest, icons, and the compiled `elm.js` (committed)
 
 ## Deploy
 
-1. Push to a GitHub repo on `main`.
-2. In the repo: Settings → Pages → Source: **GitHub Actions**.
-3. On the iPhone: open the Pages URL in Safari → Share → **Add to Home Screen**.
+No build server: the compiled `docs/elm.js` is committed.
+
+1. `npm run build`, then commit and push to `main`.
+2. Once, in the repo: Settings → Pages → Source: **Deploy from a branch**, branch `main`, folder `/docs`.
+3. On the iPhone: open https://jlubcke.github.io/timer/ in Safari → Share → **Add to Home Screen**.
 
 ## iOS notes
 
